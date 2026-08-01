@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "PoE Auto Snapshot for Wealthy Exile",
+  "version": "1.0.0",
+  "description": "Watches your Path of Exile Client.txt log and triggers a Wealthy Exile stash snapshot whenever you enter a new map.",
+  "permissions": ["storage", "tabs", "scripting", "alarms", "clipboardWrite"],
+  "host_permissions": [
+    "*://wealthyexile.com/*",
+    "*://*.wealthyexile.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "PoE Auto Snapshot — open watcher",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://wealthyexile.com/*", "*://*.wealthyexile.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

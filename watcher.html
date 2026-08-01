@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PoE Auto Snapshot</title>
+  <link rel="stylesheet" href="watcher.css">
+</head>
+<body>
+  <header>
+    <h1>PoE&nbsp;→&nbsp;Wealthy Exile <span>Auto Snapshot</span></h1>
+    <div id="status" class="status idle"><i></i><span id="statusText">Stopped</span></div>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <button id="pick" class="primary">Choose Client.txt…</button>
+      <button id="toggle" disabled>Start watching</button>
+      <span id="fileInfo" class="muted">No log file selected</span>
+    </div>
+    <p class="hint" id="pathHint">
+      Usual location:
+      <code id="logPath">C:\Program Files (x86)\Grinding Gear Games\Path of Exile\logs\Client.txt</code>
+      <button id="copyPath" class="link">copy</button><br>
+      Steam: <code>…\steamapps\common\Path of Exile\logs\Client.txt</code> &nbsp;·&nbsp;
+      Epic: <code>C:\Program Files\Epic Games\PathOfExile\logs\Client.txt</code><br>
+      Paste the path into the file dialog's <em>File name</em> box and press Enter — or just
+      browse to wherever you installed the game.
+    </p>
+  </section>
+
+  <section class="card grid">
+    <div class="stat"><label>Last area</label><b id="lastArea">—</b></div>
+    <div class="stat"><label>Last snapshot</label><b id="lastSnap">never</b></div>
+    <div class="stat"><label>Snapshots this session</label><b id="snapCount">0</b></div>
+    <div class="stat"><label>Next allowed</label><b id="nextAllowed">now</b></div>
+    <div class="stat"><label>Log activity</label><b id="logActivity">—</b></div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <button id="testSnap">Test snapshot now</button>
+      <span id="selectorInfo" class="muted"></span>
+    </div>
+  </section>
+
+  <details class="card" id="settingsCard">
+    <summary>Settings</summary>
+    <div class="settings">
+      <label>Trigger on
+        <select id="mode">
+          <option value="maps">Maps only — area id starts with “Map” (MapWorldsCemetery, …)</option>
+          <option value="instanced">Any instanced area (campaign, delve, heist, …)</option>
+          <option value="custom">Custom regex…</option>
+        </select>
+      </label>
+      <label id="customWrap" hidden>Custom area regex
+        <input id="customRegex" type="text" spellcheck="false">
+      </label>
+      <label class="check"><input id="ignoreSeed1" type="checkbox"> Ignore areas with <code>seed 1</code> (towns / hideouts)</label>
+      <label class="check"><input id="ignoreTownsHideouts" type="checkbox"> Ignore area ids containing <code>hideout</code> / <code>town</code> / <code>hub</code></label>
+      <label class="check"><input id="syncOnLogout" type="checkbox"> Final sync on logout (client reconnects to <code>*.login.pathofexile.com</code>) — also fires on login</label>
+      <label>…after the login traffic settles for (s) <input id="logoutDebounceSec" type="number" min="1" max="120" step="1"></label>
+      <label class="check"><input id="syncOnExit" type="checkbox"> Final sync when the client closes (<code>Closing game gracefully</code>)</label>
+      <label>Delay before snapshot (s) <input id="delaySec" type="number" min="0" max="300" step="1"></label>
+      <label>Sync grace period — never sync more often than this (s) <input id="graceSec" type="number" min="0" max="3600" step="5"></label>
+      <label>Log poll interval (ms) <input id="pollMs" type="number" min="250" max="10000" step="250"></label>
+      <label>Wealthy Exile stash URL <input id="stashUrl" type="url" spellcheck="false"></label>
+      <label class="check"><input id="autoOpenTab" type="checkbox"> Open a pinned Wealthy Exile tab automatically if none is open</label>
+      <label>Advanced — sync button selector override
+        <input id="buttonSelector" type="text" spellcheck="false"
+               placeholder="blank = built-in [aria-label=&quot;Sync stash&quot;]">
+      </label>
+    </div>
+  </details>
+
+  <section class="card log">
+    <div class="row">
+      <h2>Activity</h2>
+      <button id="clearLog" class="link">clear</button>
+    </div>
+    <div id="log"></div>
+  </section>
+
+  <footer>
+    Keep this tab open (pinned is fine) while you play. Closing it stops the watcher.
+  </footer>
+
+  <script type="module" src="watcher.js"></script>
+</body>
+</html>
